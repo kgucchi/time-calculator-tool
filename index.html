@@ -3,8 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="description" content="音声ファイルの経過時間から実際の時刻を計算するツール">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
     <title>時間計算ツール</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,20 +95,20 @@
             <div class="time-input-group">
                 <div class="time-field">
                     <label for="startHour">時</label>
-                    <input type="tel" id="startHour" pattern="[0-9]*" inputmode="numeric" value="0" placeholder="00"
-                        maxlength="2">
+                    <input type="text" id="startHour" inputmode="numeric" pattern="[0-9]*" value="" placeholder="00"
+                        maxlength="2" autocomplete="off">
                 </div>
                 <span class="time-sep">:</span>
                 <div class="time-field">
                     <label for="startMin">分</label>
-                    <input type="tel" id="startMin" pattern="[0-9]*" inputmode="numeric" value="0" placeholder="00"
-                        maxlength="2">
+                    <input type="text" id="startMin" inputmode="numeric" pattern="[0-9]*" value="" placeholder="00"
+                        maxlength="2" autocomplete="off">
                 </div>
                 <span class="time-sep">:</span>
                 <div class="time-field">
                     <label for="startSec">秒</label>
-                    <input type="tel" id="startSec" pattern="[0-9]*" inputmode="numeric" value="0" placeholder="00"
-                        maxlength="2">
+                    <input type="text" id="startSec" inputmode="numeric" pattern="[0-9]*" value="" placeholder="00"
+                        maxlength="2" autocomplete="off">
                 </div>
             </div>
             <button class="btn-primary" id="registerStart">
@@ -129,20 +132,20 @@
             <div class="time-input-group">
                 <div class="time-field">
                     <label for="elapsedHour">時</label>
-                    <input type="tel" id="elapsedHour" pattern="[0-9]*" inputmode="numeric" value="0" placeholder="00"
-                        maxlength="3">
+                    <input type="text" id="elapsedHour" inputmode="numeric" pattern="[0-9]*" value="" placeholder="00"
+                        maxlength="3" autocomplete="off">
                 </div>
                 <span class="time-sep">:</span>
                 <div class="time-field">
                     <label for="elapsedMin">分</label>
-                    <input type="tel" id="elapsedMin" pattern="[0-9]*" inputmode="numeric" value="0" placeholder="00"
-                        maxlength="2">
+                    <input type="text" id="elapsedMin" inputmode="numeric" pattern="[0-9]*" value="" placeholder="00"
+                        maxlength="2" autocomplete="off">
                 </div>
                 <span class="time-sep">:</span>
                 <div class="time-field">
                     <label for="elapsedSec">秒</label>
-                    <input type="tel" id="elapsedSec" pattern="[0-9]*" inputmode="numeric" value="0" placeholder="00"
-                        maxlength="2">
+                    <input type="text" id="elapsedSec" inputmode="numeric" pattern="[0-9]*" value="" placeholder="00"
+                        maxlength="2" autocomplete="off">
                 </div>
             </div>
             <div class="memo-field">

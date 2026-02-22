@@ -218,18 +218,32 @@
         resultCard.classList.add('hidden');
     });
 
-    // ---- Input clamping on blur ----
+    // ---- Input handling (iOS compatible) ----
+    // Strip non-numeric characters on input (real-time filter)
+    document.querySelectorAll('.time-field input').forEach(input => {
+        input.addEventListener('input', () => {
+            input.value = input.value.replace(/[^0-9]/g, '');
+        });
+
+        // On focus: select all text (works on desktop), or clear if just "0"
+        input.addEventListener('focus', () => {
+            setTimeout(() => {
+                if (input.value === '0') {
+                    input.value = '';
+                } else {
+                    input.select();
+                }
+            }, 50);
+        });
+    });
+
+    // Clamp on blur
     startHour.addEventListener('blur', () => clampInput(startHour, 0, 23));
     startMin.addEventListener('blur', () => clampInput(startMin, 0, 59));
     startSec.addEventListener('blur', () => clampInput(startSec, 0, 59));
     elapsedHour.addEventListener('blur', () => clampInput(elapsedHour, 0, 999));
     elapsedMin.addEventListener('blur', () => clampInput(elapsedMin, 0, 59));
     elapsedSec.addEventListener('blur', () => clampInput(elapsedSec, 0, 59));
-
-    // Auto-select input content on focus
-    document.querySelectorAll('.time-field input').forEach(input => {
-        input.addEventListener('focus', () => input.select());
-    });
 
     // ---- Calculate ----
     calcTimeBtn.addEventListener('click', () => {
