@@ -341,6 +341,10 @@ body {
     outline: none;
     transition: var(--transition);
     -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+    /* iOS: prevent auto-zoom on focus (needs >= 16px) */
+    touch-action: manipulation;
 }
 
 .time-field input::-webkit-outer-spin-button,
@@ -1063,7 +1067,7 @@ body {
     .time-field input {
         width: 60px;
         height: 48px;
-        font-size: 1.2rem;
+        font-size: 16px;
     }
 
     .result-time {
